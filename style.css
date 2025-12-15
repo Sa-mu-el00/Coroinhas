@@ -1,0 +1,1105 @@
+/* GERAL */
+:root {
+    /* Cores */
+    --color-primary: #1e1e1e; /* Carvão / Carbono (Fundo Principal) */
+    --color-secondary: #2c2c2c; /* Carvão Mais Claro (Cards e Componentes) */
+    --color-accent: #DAA520; /* Dourado Sólido (Acentos, Botões Primários) */
+    --color-success: #4CAF50; /* Verde para sucesso */
+    --color-error: #F44336; /* Vermelho para erro */
+    --color-text-light: #f0f0f0; /* Texto Leve (Geral) */
+    --color-text-dark: #111; /* Texto Escuro (Em fundos claros/dourados) */
+    --color-border: #444; /* Borda Sutil */
+    
+    /* Fontes */
+    --font-heading: 'Cinzel', serif; /* Fonte Clássica/Elegante */
+    --font-body: 'Roboto', sans-serif; /* Fonte Moderna/Legível */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text-light);
+    background-color: var(--color-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Efeito de Mármore Sutil no Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Mármore Sutil: Padrão levemente texturizado */
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><defs><filter id="f"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 .15 0 0 0 0 .15 0 0 0 0 .15 0 0 0 1 0"/></filter></defs><rect width="100" height="100" fill="%231e1e1e" filter="url(%23f)"/></svg>') repeat;
+    opacity: 0.1; /* Opacidade bem baixa para ser apenas um detalhe */
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* CABEÇALHO E DATA/HORA AO VIVO */
+.app-header {
+    background-color: var(--color-secondary);
+    padding: 20px 5%;
+    text-align: center;
+    border-bottom: 2px solid var(--color-accent);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    color: var(--color-accent);
+    font-size: 2.5em;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.logo i {
+    margin-right: 10px;
+}
+
+.subtitle {
+    font-style: italic;
+    color: #aaa;
+}
+
+.live-datetime {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #333;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.live-datetime .time {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-right: 10px;
+}
+
+.live-datetime .date {
+    font-size: 0.9em;
+    color: #ccc;
+}
+
+/* LAYOUT PRINCIPAL */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 30px 5%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+/* Nova classe para seções que ocupam a largura total (como o blog) */
+.full-width {
+    flex: 1 1 100%;
+}
+
+.form-section {
+    flex: 1; 
+    min-width: 350px;
+}
+
+.schedule-list-section {
+    flex: 2; 
+    min-width: 450px;
+}
+
+/* COMPONENTE CARD (Geral) */
+.card {
+    background-color: var(--color-secondary);
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--color-border);
+}
+
+.card-title {
+    font-family: var(--font-heading);
+    color: var(--color-accent);
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 10px;
+}
+
+/* FORMULÁRIO */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #ccc;
+}
+
+.form-group label i {
+    color: var(--color-accent);
+    margin-right: 5px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="time"],
+select,
+/* Adicionado suporte a textarea para o blog-admin */
+textarea { 
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background-color: #3d3d3d; 
+    color: var(--color-text-light);
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    -webkit-appearance: none; 
+    appearance: none;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 8px rgba(218, 165, 32, 0.5); 
+    outline: none;
+}
+
+.form-group.half-width {
+    width: 48%;
+    display: inline-block;
+}
+
+.form-group.half-width:first-of-type {
+    margin-right: 4%;
+}
+
+/* BOTÕES GERAIS */
+.btn-submit {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background-color: var(--color-accent);
+    color: var(--color-text-dark); 
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-submit:hover {
+    background-color: #ffc43d; 
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+/* Estilo para o botão de acesso ao Admin do Blog */
+.btn-blog-admin {
+    width: auto;
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 0.9em;
+    text-transform: none;
+    text-decoration: none;
+    margin-top: 10px;
+    background-color: #4682B4; /* Azul sutil para administração */
+}
+
+.btn-blog-admin:hover {
+    background-color: #6a9acb;
+}
+
+/* CONTROLES DE CALENDÁRIO */
+.calendar-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    margin-bottom: 10px;
+}
+
+.calendar-controls .month-display {
+    color: var(--color-text-light);
+    font-family: var(--font-heading);
+    font-size: 1.2em;
+    margin: 0;
+}
+
+.btn-nav {
+    background-color: transparent;
+    border: none;
+    color: var(--color-accent);
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.2s;
+}
+
+.btn-nav:hover {
+    color: #ffc43d;
+}
+
+/* CALENDÁRIO VISUAL SIMPLES */
+.calendar-view {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #353535;
+    border-radius: 5px;
+    border: 1px solid var(--color-border);
+}
+
+.day-header {
+    text-align: center;
+    font-weight: bold;
+    color: var(--color-accent);
+    padding: 5px 0;
+    font-size: 0.9em;
+}
+
+.calendar-day {
+    padding: 8px 0;
+    text-align: center;
+    border-radius: 3px;
+    cursor: pointer;
+    background-color: #444;
+    transition: background-color 0.2s;
+    font-size: 0.85em;
+    min-height: 40px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.calendar-day:hover {
+    background-color: #555;
+}
+
+.calendar-day.current-day {
+    background-color: #5d5d5d;
+    border: 1px solid var(--color-accent);
+}
+
+.calendar-day.selected-day {
+    background-color: var(--color-accent);
+    color: var(--color-text-dark);
+    font-weight: bold;
+}
+
+.schedule-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-error); 
+    border-radius: 50%;
+    margin-top: 2px;
+}
+
+/* LISTA DE ESCALAS */
+.schedule-output {
+    margin-top: 20px;
+    min-height: 150px;
+}
+
+.placeholder-text {
+    color: #888;
+    text-align: center;
+    padding: 50px 0;
+    font-style: italic;
+}
+
+.schedule-item {
+    background-color: #353535;
+    border: 1px solid var(--color-accent);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.schedule-details strong {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+.schedule-details span {
+    display: block;
+    font-size: 0.9em;
+    color: #ccc;
+}
+
+.schedule-actions button {
+    margin-left: 10px;
+}
+
+.schedule-item .delete-btn {
+    background: none;
+    border: none;
+    color: var(--color-error); 
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: color 0.2s;
+}
+
+.schedule-item .edit-btn {
+    background: none;
+    border: none;
+    color: #4682B4; 
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: color 0.2s;
+}
+
+.schedule-item .delete-btn:hover {
+    color: #ff8e7e;
+}
+
+.schedule-item .edit-btn:hover {
+    color: #6a9acb;
+}
+
+/* --- ESTILOS DO BLOG / AVISOS --- */
+
+.blog-output {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* Estilo para Avisos (destaque) */
+.blog-notice {
+    background-color: #3d3d3d;
+    border-left: 5px solid var(--color-error);
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.blog-notice h4 {
+    color: var(--color-error);
+    margin-bottom: 5px;
+}
+
+/* Estilo para Artigos/Conteúdo */
+.blog-article-summary {
+    background-color: #353535;
+    border-left: 5px solid var(--color-accent);
+    padding: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.blog-article-summary:hover {
+    background-color: #3e3e3e;
+}
+
+.blog-article-summary h4 {
+    color: var(--color-accent);
+    margin-bottom: 5px;
+}
+
+.blog-article-summary p {
+    font-size: 0.9em;
+    color: #bbb;
+    margin-bottom: 0;
+}
+
+/* ADMIN DO BLOG */
+.admin-list {
+    list-style: none;
+    padding: 0;
+}
+
+.admin-list li {
+    background-color: #353535;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 3px solid #6a9acb;
+}
+
+.admin-list button {
+    margin-left: 10px;
+    padding: 5px 10px;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: opacity 0.2s;
+}
+
+.btn-edit-blog {
+    background-color: #4682B4; 
+    color: white;
+}
+.btn-delete-blog {
+    background-color: var(--color-error); 
+    color: white;
+}
+
+/* --- MODAL (Janela de Edição) --- */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 10; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.8); 
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: var(--color-secondary);
+    margin: 5% auto; 
+    padding: 30px;
+    border: 1px solid var(--color-accent);
+    width: 90%; 
+    max-width: 600px; /* Aumentado para o modal de edição do blog */
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: var(--color-error);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-title {
+    font-family: var(--font-heading);
+    color: var(--color-accent);
+    font-size: 1.3em;
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* --- TOAST DE NOTIFICAÇÃO --- */
+.app-toast {
+    visibility: hidden; 
+    min-width: 250px;
+    margin-top: 20px; 
+    background-color: #333;
+    color: var(--color-text-light);
+    text-align: center;
+    border-radius: 5px;
+    padding: 16px;
+    position: fixed;
+    z-index: 11; 
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 30px; 
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    transition: visibility 0.4s, opacity 0.4s;
+    opacity: 0;
+}
+
+.app-toast.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+.app-toast.success {
+    background-color: var(--color-success);
+    border: 1px solid #2e7d32;
+}
+
+.app-toast.error {
+    background-color: var(--color-error);
+    border: 1px solid #b71c1c;
+}
+
+
+/* RESPONSIVIDADE BÁSICA */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        padding: 20px 3%;
+    }
+
+    .form-section, .schedule-list-section {
+        min-width: 100%;
+    }
+
+    .form-group.half-width {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+
+    .modal-content {
+        margin: 10% 5%;
+        width: 90%;
+    }
+}
+/* ==================================
+   NOVO: Estilo para Horários Fixos (Home) 
+   ================================== */
+
+.missa-horarios-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 10px;
+    justify-content: space-around;
+}
+
+.missa-group {
+    background-color: var(--color-primary); /* Mais escuro que o card */
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    flex: 1 1 300px; /* Cresce e encolhe, mas mantém 300px min */
+    min-width: 250px;
+}
+
+.missa-group .local-title {
+    color: var(--color-accent);
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.missa-group .horario-list {
+    list-style: none;
+    padding: 0;
+}
+
+.missa-group .horario-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dotted rgba(255, 255, 255, 0.05);
+}
+
+.missa-group .horario-list li:last-child {
+    border-bottom: none;
+}
+
+.horario-time {
+    font-weight: bold;
+    color: var(--color-text-light);
+    font-size: 1.1em;
+}
+
+.horario-day {
+    color: #aaa;
+    font-size: 0.9em;
+}
+
+.placeholder-text-small {
+    color: #888;
+    text-align: center;
+    padding: 20px 0;
+    font-style: italic;
+    width: 100%;
+}
+/* ==================================
+   NOVO: Estilo para Painel de Orientações
+   ================================== */
+
+.guidance-box {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #DAA52020; /* Dourado muito suave */
+    border: 1px solid var(--color-accent); /* Borda Dourada */
+    border-radius: 5px;
+}
+
+.guidance-box h4 {
+    color: var(--color-accent);
+    font-size: 1em;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(218, 165, 32, 0.5);
+    padding-bottom: 5px;
+}
+
+.guidance-box ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.guidance-box ul li {
+    margin-bottom: 8px;
+    color: var(--color-text-light);
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+
+.guidance-box ul li i {
+    color: var(--color-accent);
+    margin-right: 8px;
+    width: 15px; /* Alinha os ícones */
+    text-align: center;
+}
+/* GERAL */
+:root {
+    /* Cores */
+    --color-primary: #1e1e1e; /* Carvão / Carbono (Fundo Principal) */
+    --color-secondary: #2c2c2c; /* Carvão Mais Claro (Cards e Componentes) */
+    --color-accent: #DAA520; /* Dourado Sólido (Acentos, Botões Primários) */
+    --color-text-light: #f0f0f0; /* Texto Leve (Geral) */
+    --color-text-dark: #111; /* Texto Escuro (Em fundos claros/dourados) */
+    --color-border: #444; /* Borda Sutil */
+    
+    /* Fontes */
+    --font-heading: 'Cinzel', serif; /* Fonte Clássica/Elegante */
+    --font-body: 'Roboto', sans-serif; /* Fonte Moderna/Legível */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text-light);
+    background-color: var(--color-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Efeito de Mármore Sutil no Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.5;
+    z-index: -1;
+}
+
+/* CABEÇALHO E RODAPÉ */
+.app-header {
+    background-color: var(--color-secondary);
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid var(--color-accent);
+}
+
+.app-header .logo {
+    font-family: var(--font-heading);
+    color: var(--color-text-light);
+    font-size: 1.8em;
+    margin-bottom: 5px;
+}
+
+.app-header .subtitle {
+    color: #aaa;
+    font-size: 0.9em;
+}
+
+.live-datetime {
+    margin-top: 10px;
+}
+
+.live-datetime .time {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--color-accent);
+    display: block;
+}
+
+.live-datetime .date {
+    font-size: 0.8em;
+    color: #ccc;
+    display: block;
+}
+
+/* LAYOUT PRINCIPAL - MOBILE FIRST */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px; /* Padding menor para mobile */
+    display: flex;
+    flex-direction: column; /* Pilha verticalmente por padrão */
+    gap: 15px; /* Espaçamento menor para mobile */
+}
+
+/* CARDS GERAIS */
+.card {
+    background-color: var(--color-secondary);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.card-title {
+    font-family: var(--font-heading);
+    color: var(--color-text-light);
+    font-size: 1.4em;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* FORMULÁRIO GERAL */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #ccc;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="time"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background-color: #353535;
+    color: var(--color-text-light);
+    font-size: 1em;
+    -webkit-appearance: none; /* Remove estilo nativo do iOS para select */
+    appearance: none;
+}
+
+/* BOTÕES GERAIS */
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.1s;
+    text-decoration: none;
+    display: block; /* Ocupa a largura total no mobile por padrão */
+    text-align: center;
+    margin-top: 10px;
+}
+
+.btn-submit {
+    background-color: var(--color-accent);
+    color: var(--color-text-dark);
+    margin-bottom: 15px; /* Espaço após o botão principal */
+}
+
+.btn-submit:hover {
+    background-color: #c9931b;
+    transform: translateY(-1px);
+}
+
+/* CALENDÁRIO */
+.calendar-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    background-color: #3a3a3a;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.calendar-controls .month-display {
+    font-family: var(--font-heading);
+    font-size: 1.1em;
+    flex-grow: 1;
+    text-align: center;
+    color: var(--color-accent);
+}
+
+.calendar-controls .btn-nav {
+    background-color: transparent;
+    color: var(--color-text-light);
+    padding: 5px 10px;
+    margin: 0 5px;
+    display: inline;
+}
+
+.calendar-view {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    font-size: 0.9em; /* Fonte menor para caber em telas estreitas */
+}
+
+.day-header {
+    text-align: center;
+    font-weight: bold;
+    color: var(--color-accent);
+    padding: 5px 0;
+}
+
+.calendar-day {
+    text-align: center;
+    padding: 8px 0; /* Padding menor */
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    position: relative;
+    background-color: #353535;
+}
+
+.calendar-day:hover {
+    background-color: #4a4a4a;
+}
+
+.current-day {
+    border: 2px solid var(--color-accent);
+    font-weight: bold;
+}
+
+.selected-day {
+    background-color: var(--color-accent);
+    color: var(--color-text-dark);
+    font-weight: bold;
+}
+
+.schedule-dot {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 5px;
+    height: 5px;
+    background-color: #FF6347; /* Vermelho/Tomate */
+    border-radius: 50%;
+}
+
+/* LISTA DE ESCALAS */
+.schedule-item {
+    background-color: #353535;
+    border: 1px solid var(--color-border); /* Borda mais sutil */
+    padding: 10px 15px; /* Padding otimizado para mobile */
+    margin-bottom: 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Permite quebrar linha no mobile */
+}
+
+.schedule-details {
+    flex-grow: 1;
+    min-width: 70%; /* Garante que os detalhes ocupem a maior parte */
+}
+
+.schedule-details strong {
+    color: var(--color-accent);
+    font-weight: 700;
+    font-size: 1.1em; /* Horário um pouco maior */
+    display: block;
+}
+
+.schedule-details span {
+    display: block;
+    font-size: 0.9em;
+    color: #ccc;
+    margin-top: 3px;
+}
+
+.schedule-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px; /* Quebra para baixo no mobile */
+    justify-content: flex-end;
+    width: 100%; /* Ocupa a largura total para alinhar botões */
+}
+
+.schedule-item .edit-btn,
+.schedule-item .delete-btn {
+    background: #444; /* Fundo discreto para os botões de ação */
+    border: none;
+    color: var(--color-text-light);
+    cursor: pointer;
+    font-size: 0.9em; 
+    padding: 5px 10px;
+    border-radius: 4px;
+    flex-grow: 1; /* Fazem os botões ocuparem espaço igual */
+}
+
+.schedule-item .delete-btn {
+    color: #FF6347; /* Vermelho/Tomate */
+}
+
+.schedule-item .edit-btn:hover,
+.schedule-item .delete-btn:hover {
+    background-color: #555;
+}
+
+.placeholder-text {
+    color: #888;
+    text-align: center;
+    padding: 30px 0;
+    font-style: italic;
+}
+
+/* BLOG SECTION (Para garantir que os botões de admin fiquem em bloco no mobile) */
+.blog-section > div:last-child {
+    display: flex;
+    flex-direction: column; /* Padrão mobile: botões em coluna */
+    gap: 10px;
+}
+
+.btn-blog-admin {
+    width: 100%;
+    margin-top: 0;
+}
+
+/* HORÁRIOS FIXOS DE MISSA (missa-controller.js) */
+.missa-horarios-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px; /* Espaçamento menor */
+    padding: 5px;
+    justify-content: space-around;
+}
+
+.missa-group {
+    background-color: #252525; 
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    flex: 1 1 100%; /* Ocupa a largura total no mobile */
+    min-width: 90%;
+}
+
+.missa-group .local-title {
+    color: var(--color-accent);
+    font-size: 1.1em;
+}
+
+.horario-list li {
+    font-size: 0.95em;
+}
+
+/* PAINEL DE ORIENTAÇÕES (guidance-box) */
+.guidance-box {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #DAA52020; 
+    border: 1px solid var(--color-accent); 
+    border-radius: 5px;
+}
+
+.guidance-box ul li {
+    font-size: 0.85em; /* Fonte menor para otimizar espaço */
+}
+
+/* ==================================
+   Media Query: TABLET e DESKTOP (> 768px)
+   ================================== */
+@media (min-width: 768px) {
+    
+    /* LAYOUT PRINCIPAL */
+    .container {
+        padding: 20px;
+        flex-direction: row; /* Volta para layout de duas colunas */
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    /* BLOCOS DE CONTEÚDO */
+    .form-section {
+        flex: 1 1 calc(50% - 10px); /* 50% da largura, lado a lado */
+        order: 2; /* Move o formulário para a segunda coluna (direita) */
+    }
+    
+    .schedule-list-section {
+        flex: 1 1 calc(50% - 10px); /* 50% da largura, lado a lado */
+        order: 3; /* Move a lista de escalas para a primeira coluna (esquerda) */
+    }
+    
+    /* BLOCOS FULL-WIDTH */
+    .full-width {
+        flex: 1 1 100%; /* Blog e Horários Fixos ocupam a largura total */
+        order: 1; 
+    }
+    
+    /* FORMULÁRIO */
+    .form-group.half-width {
+        width: calc(50% - 10px);
+        display: inline-block;
+        margin-right: 15px;
+    }
+    
+    .form-group.half-width:last-child {
+        margin-right: 0;
+    }
+
+    /* BOTÕES GERAIS */
+    .btn {
+        display: inline-block; /* Botões menores/inline no desktop */
+        width: auto;
+    }
+
+    /* BLOG SECTION */
+    .blog-section > div:last-child {
+        flex-direction: row; /* Botões de admin lado a lado no desktop */
+        justify-content: flex-end;
+    }
+    
+    .btn-blog-admin {
+        width: auto;
+    }
+
+    /* HORÁRIOS FIXOS DE MISSA */
+    .missa-group {
+        flex: 1 1 calc(33% - 20px); /* 3 colunas no desktop */
+        min-width: 250px;
+    }
+
+    /* LISTA DE ESCALAS */
+    .schedule-item {
+        flex-wrap: nowrap; /* Não quebra linha */
+    }
+
+    .schedule-actions {
+        width: auto; /* Deixa os botões pequenos e alinhados */
+        margin-top: 0;
+    }
+    
+}

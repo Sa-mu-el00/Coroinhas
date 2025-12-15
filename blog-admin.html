@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Painel Admin - Blog Santa Clara</title> 
+    
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1 class="logo"><i class="fas fa-cogs"></i> Admin Blog Santa Clara</h1>
+        <p class="subtitle">Gerenciamento de Avisos e Artigos de Formação</p>
+        <a href="index.html" class="btn-blog-admin" style="margin-top: 10px; width: auto; display: inline-block;"><i class="fas fa-arrow-left"></i> Voltar para Escalas</a>
+    </header>
+
+    <main class="container">
+        
+        <section class="card form-section full-width">
+            <h2 class="card-title" id="form-title"><i class="fas fa-feather-alt"></i> Novo Artigo/Aviso</h2>
+            <form id="blog-form">
+                
+                <input type="hidden" id="post-id"> 
+                
+                <div class="form-group">
+                    <label for="tipo"><i class="fas fa-tags"></i> Tipo de Postagem:</label>
+                    <select id="tipo" required>
+                        <option value="aviso">Aviso (Destaque Vermelho)</option>
+                        <option value="artigo" selected>Artigo (Conteúdo de Formação)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="titulo"><i class="fas fa-heading"></i> Título:</label>
+                    <input type="text" id="titulo" required placeholder="Ex: Rito da Aspersão da Água Benta">
+                </div>
+                
+                <div class="form-group">
+                    <label for="conteudo"><i class="fas fa-paragraph"></i> Conteúdo (Use Markdown básico para formatação):</label>
+                    <textarea id="conteudo" required placeholder="Corpo completo do artigo ou aviso."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="autor"><i class="fas fa-user-edit"></i> Autor/Fonte:</label>
+                    <input type="text" id="autor" required placeholder="Ex: Pe. João / Equipe de Formação">
+                </div>
+
+                <button type="submit" class="btn btn-submit"><i class="fas fa-save"></i> Publicar Postagem</button>
+            </form>
+            <div id="app-toast" class="app-toast"></div>
+        </section>
+
+        <section class="card schedule-list-section full-width">
+            <h2 class="card-title"><i class="fas fa-list-ul"></i> Postagens Publicadas</h2>
+            <ul id="posts-list" class="admin-list">
+                <li><p class="placeholder-text" style="padding: 10px;">Nenhuma postagem publicada ainda.</p></li>
+            </ul>
+        </section>
+        
+    </main>
+    
+    <footer class="app-footer">
+        <p class="analysis-info">
+            2026. Painel de Administração de Conteúdo.
+        </p>
+    </footer>
+
+    <script src="blog-controller.js"></script> 
+    <script>
+        // Copia do AppUtils.showToast para este arquivo funcionar independentemente
+        const AppUtils = {
+             showToast(message, type = 'success') {
+                const toast = document.getElementById('app-toast');
+                toast.textContent = message;
+                toast.className = `app-toast show ${type}`;
+                
+                setTimeout(() => {
+                    toast.className = toast.className.replace("show", "");
+                }, 3000);
+            },
+            generateId() {
+                return Date.now().toString(36) + Math.random().toString(36).substring(2);
+            }
+        };
+    </script>
+</body>
+</html>

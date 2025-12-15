@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Painel Admin - Horários de Missa Fixos</title> 
+    
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1 class="logo"><i class="fas fa-calendar-alt"></i> Admin Horários de Missa</h1>
+        <p class="subtitle">Gerenciamento dos horários fixos de Missa (Paróquia e Capelas)</p>
+        <a href="index.html" class="btn-blog-admin" style="margin-top: 10px; width: auto; display: inline-block;"><i class="fas fa-arrow-left"></i> Voltar para Escalas</a>
+    </header>
+
+    <main class="container">
+        
+        <section class="card form-section full-width">
+            <h2 class="card-title" id="form-title"><i class="fas fa-plus-circle"></i> Cadastrar Novo Horário Fixo</h2>
+            <form id="missa-form">
+                
+                <input type="hidden" id="missa-id"> 
+                
+                <div class="form-group">
+                    <label for="local"><i class="fas fa-map-marker-alt"></i> Local da Missa:</label>
+                    <select id="local" required>
+                        <option value="" disabled selected>Carregando Locais...</option>
+                    </select>
+                </div>
+
+                <div class="form-group half-width">
+                    <label for="diaSemana"><i class="fas fa-calendar"></i> Dia da Semana:</label>
+                    <select id="diaSemana" required>
+                        <option value="" disabled selected>Carregando Dias...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group half-width">
+                    <label for="horario"><i class="fas fa-clock"></i> Horário da Missa:</label>
+                    <input type="time" id="horario" required>
+                </div>
+
+                <button type="submit" class="btn btn-submit"><i class="fas fa-save"></i> Cadastrar Horário</button>
+            </form>
+            <div id="app-toast" class="app-toast"></div>
+        </section>
+
+        <section class="card schedule-list-section full-width">
+            <h2 class="card-title"><i class="fas fa-list-ul"></i> Horários Fixos Cadastrados</h2>
+            <ul id="missas-list" class="admin-list">
+                <li><p class="placeholder-text" style="padding: 10px;">Carregando horários...</p></li>
+            </ul>
+        </section>
+        
+    </main>
+    
+    <footer class="app-footer">
+        <p class="analysis-info">
+            Desenvolvido por Equipe de TI da Paróquia Santa Clara. &copy; 2024. Todos os direitos reservados.
+        </p>
+    </footer>
+
+    <script>
+        // Copia do AppUtils para garantir que o painel funcione de forma independente
+        const AppUtils = {
+             showToast(message, type = 'success') {
+                const toast = document.getElementById('app-toast');
+                toast.textContent = message;
+                toast.className = `app-toast show ${type}`;
+                
+                setTimeout(() => {
+                    toast.className = toast.className.replace("show", "");
+                }, 3000);
+            },
+            generateId() {
+                return Date.now().toString(36) + Math.random().toString(36).substring(2);
+            }
+        };
+    </script>
+    <script src="missa-controller.js"></script> 
+</body>
+</html>

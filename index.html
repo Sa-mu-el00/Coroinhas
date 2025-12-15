@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Santa Clara - Escala de Coroinhas e Cerimoniários | S.C</title> 
+    
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1 class="logo"><i class="fas fa-church"></i> Paróquia Santa Clara</h1>
+        <p class="subtitle">Escala de Coroinhas e Cerimoniários</p>
+        
+        <div id="live-datetime" class="live-datetime">
+            <span id="live-time" class="time">00:00:00</span>
+            <span id="live-date" class="date">Segunda-feira, 1 de Janeiro de 2025</span>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="card blog-section full-width">
+            <h2 class="card-title"><i class="fas fa-bullhorn"></i> Avisos e Formação</h2>
+            
+            <div id="blog-output" class="blog-output">
+                <p class="placeholder-text">Carregando avisos e artigos...</p>
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px;">
+                <a href="missa-admin.html" class="btn btn-submit btn-blog-admin" target="_blank" title="Gerenciar Horários Fixos de Missa">
+                    <i class="fas fa-clock"></i> Admin Horários Fixos
+                </a>
+                
+                <a href="blog-admin.html" class="btn btn-submit btn-blog-admin" target="_blank" title="Gerenciar Avisos e Artigos">
+                    <i class="fas fa-cogs"></i> Painel de Administração do Blog
+                </a>
+            </div>
+        </section>
+        <section class="card missa-horarios-section full-width">
+            <h2 class="card-title"><i class="fas fa-calendar-alt"></i> Horários Fixos das Missas</h2>
+            <div id="missa-horarios-list" class="missa-horarios-list">
+                <p class="placeholder-text-small">Carregando horários cadastrados...</p>
+            </div>
+        </section>
+        <section class="card form-section">
+            <h2 class="card-title"><i class="fas fa-calendar-plus"></i> Agendar Novo Ministro</h2>
+            <form id="schedule-form">
+                
+                <div class="form-group">
+                    <label for="nome"><i class="fas fa-user"></i> Nome Completo:</label>
+                    <input type="text" id="nome" required placeholder="Ex: Maria da Glória">
+                </div>
+                
+                <div class="form-group">
+                    <label for="funcao"><i class="fas fa-cross"></i> Função:</label>
+                    <select id="funcao" required>
+                        <option value="" disabled selected>Selecione a Função</option>
+                        <option value="Cruciferário">Cruciferário</option>
+                        <option value="Tochas">Tochas</option>
+                        <option value="Sineta">Sineta</option>
+                        <option value="Credência 1">Credência 1</option>
+                        <option value="Credência 2">Credência 2</option>
+                        <option value="Cerimoniário 1">Cerimoniário 1</option>
+                        <option value="Cerimoniário 2">Cerimoniário 2</option>
+                        <option value="Suporte">Suporte</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="local"><i class="fas fa-map-marker-alt"></i> Local da Missa:</label>
+                    <select id="local" required>
+                        <option value="" disabled selected>Carregando Locais...</option>
+                    </select>
+                </div>
+
+                <div class="form-group half-width">
+                    <label for="data"><i class="fas fa-calendar"></i> Data da Missa:</label>
+                    <input type="date" id="data" required data-today> 
+                </div>
+
+                <div class="form-group half-width">
+                    <label for="horario"><i class="fas fa-clock"></i> Horário da Missa:</label>
+                    <input type="time" id="horario" required>
+                </div>
+                
+                <button type="submit" class="btn btn-submit"><i class="fas fa-save"></i> Salvar Escala</button>
+
+                <div class="guidance-box">
+                    <h4>Orientações Importantes para Agendamento:</h4>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Confirme o Serviço: Use o painel "Horários Fixos das Missas" (acima) para verificar se o dia e horário escolhidos correspondem a uma Missa real.</li>
+                        <li><i class="fas fa-cross"></i> Sua Função: Selecione a função exata que você irá exercer (Cruciferário, Tochas, etc.) para garantir a correta organização litúrgica e evitar conflitos na credência.</li>
+                        <li><i class="fas fa-calendar-day"></i> Compromisso: Este agendamento é um compromisso real com a comunidade. Se precisar alterar ou cancelar, utilize o botão <i class="fas fa-edit"></i> Editar na lista de Escalas Agendadas.</li>
+                        <li><i class="fas fa-hands-praying"></i> Zelo: Servir é um ato de oração. Prepare-se com antecedência e reverência.</li>
+                    </ul>
+                </div>
+                </form>
+            <div id="app-toast" class="app-toast"></div>
+        </section>
+
+        <section class="card schedule-list-section">
+            <h2 class="card-title"><i class="fas fa-list-alt"></i> Escalas Agendadas</h2>
+            
+            <div class="calendar-controls">
+                <button id="prev-month" class="btn btn-nav"><i class="fas fa-chevron-left"></i></button>
+                <h3 id="calendar-month-header" class="month-display"></h3>
+                <button id="next-month" class="btn btn-nav"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            
+            <div id="calendar-view" class="calendar-view">
+                </div>
+            
+            <div class="filter-controls">
+                <div class="form-group half-width">
+                    <label for="filter-local"><i class="fas fa-map-marked-alt"></i> Filtrar Local:</label>
+                    <select id="filter-local">
+                        <option value="all" selected>Carregando Locais...</option>
+                    </select>
+                </div>
+                <div class="form-group half-width">
+                    <label for="filter-horario"><i class="fas fa-clock"></i> Filtrar Horário (Apenas a hora):</label>
+                    <input type="time" id="filter-horario" placeholder="Ex: 19:00">
+                </div>
+            </div>
+            <div id="schedule-output" class="schedule-output">
+                <p class="placeholder-text">Nenhuma escala agendada para este dia.</p>
+            </div>
+        </section>
+        
+    </main>
+    
+    <footer class="app-footer">
+        <p class="analysis-info">
+            2026. Comunidade Paróquia Santa Clara.
+        </p>
+    </footer>
+
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 class="modal-title"><i class="fas fa-edit"></i> Editar Escala</h3>
+            <form id="edit-form">
+                <input type="hidden" id="edit-id"> 
+
+                <div class="form-group">
+                    <label for="edit-nome"><i class="fas fa-user"></i> Nome Completo:</label>
+                    <input type="text" id="edit-nome" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-funcao"><i class="fas fa-cross"></i> Função:</label>
+                    <select id="edit-funcao" required>
+                        <option value="Cruciferário">Cruciferário</option>
+                        <option value="Tochas">Tochas</option>
+                        <option value="Sineta">Sineta</option>
+                        <option value="Credência 1">Credência 1</option>
+                        <option value="Credência 2">Credência 2</option>
+                        <option value="Cerimoniário 1">Cerimoniário 1</option>
+                        <option value="Cerimoniário 2">Cerimoniário 2</option>
+                        <option value="Suporte">Suporte</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-local"><i class="fas fa-map-marker-alt"></i> Local da Missa:</label>
+                    <select id="edit-local" required>
+                        <option value="" disabled selected>Carregando Locais...</option>
+                    </select>
+                </div>
+
+                <div class="form-group half-width">
+                    <label for="edit-data"><i class="fas fa-calendar"></i> Data da Missa:</label>
+                    <input type="date" id="edit-data" required>
+                </div>
+
+                <div class="form-group half-width">
+                    <label for="edit-horario"><i class="fas fa-clock"></i> Horário da Missa:</label>
+                    <input type="time" id="edit-horario" required>
+                </div>
+                
+                <button type="submit" class="btn btn-submit"><i class="fas fa-save"></i> Atualizar Escala</button>
+            </form>
+        </div>
+    </div>
+    <script src="missa-controller.js"></script> 
+    <script src="script.js"></script>
+    <script src="blog-controller.js"></script> 
+</body>
+</html>
